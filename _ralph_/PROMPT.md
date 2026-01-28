@@ -1,0 +1,2 @@
+contained within @SUMMARY.md is the table of contents for this documentation workspace.
+your task is to understand @_resources_/PRODUCT.md and rewrite this documentation workspace to follow the new PRODUCT protocol.
