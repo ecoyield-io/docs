@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="3.11.0.823361702306">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 3.11.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Master Protocol Specification: On-Chain Private Credit</title>
+    <meta name="title" content="Master Protocol Specification: On-Chain Private Credit">
+    <meta name="description" content="The Protocol is a decentralized capital marketplace designed to bridge the gap between On-Chain Liquidity (DeFi) and Off-Chain Private Credit (Real...">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://docs.ecoyield.io/private/master-spec/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://docs.ecoyield.io/private/master-spec/">
+    <meta property="og:title" content="Master Protocol Specification: On-Chain Private Credit">
+    <meta property="og:description" content="The Protocol is a decentralized capital marketplace designed to bridge the gap between On-Chain Liquidity (DeFi) and Off-Chain Private Credit (Real...">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://docs.ecoyield.io/private/master-spec/">
+    <meta property="twitter:title" content="Master Protocol Specification: On-Chain Private Credit">
+    <meta property="twitter:description" content="The Protocol is a decentralized capital marketplace designed to bridge the gap between On-Chain Liquidity (DeFi) and Off-Chain Private Credit (Real...">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link href="../../resources/css/retype.css?v=3.11.0.823361702306" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=3.11.0.823361702306" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=3.11.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=3.11.0.823361702306" data-turbo-eval="false" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+        <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+    
+        <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+            <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+                <!-- Mobile menu button skeleton -->
+                <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-none rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+                <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+        
+                <!-- Logo -->
+                <div class="flex items-center justify-between h-full py-2 md:w-75">
+                    <div class="flex items-center px-2 md:px-6">
+                        <a id="retype-branding-logo" href="../../" class="flex items-center leading-snug text-2xl">
+                            <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">EcoYield</span>
+                        </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </div>
+        
+                    <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+                </div>
+        
+                <div class="flex justify-between md:grow">
+                    <!-- Top Nav -->
+                    <nav id="retype-header-nav" class="hidden md:flex">
+                        <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                            <li class="mr-6">
+                                <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://ecoyield.io/">Home</a>
+                            </li>
+        
+                        </ul>
+                    </nav>
+        
+                    <!-- Header Right Skeleton -->
+                    <div v-cloak class="flex justify-end grow skeleton">
+        
+                        <!-- Search input mock -->
+                        <div class="relative hidden w-40 lg:block lg:max-w-sm lg:ml-auto">
+                            <div class="absolute flex items-center justify-center h-full pl-3 dark:text-dark-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon-base" width="16" height="16" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 1px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
+                            </div>
+                            <input class="w-full h-10 placeholder-search-placeholder transition-colors duration-200 ease-in bg-search-bg border border-transparent rounded md:text-sm hover:border-search-border-hover focus:outline-none focus:border-search-border-focus" style="padding: 0.625rem 0.75rem 0.625rem 2rem" type="text" placeholder="Search">
+                        </div>
+        
+                        <!-- Mobile search button -->
+                        <div class="flex items-center justify-center w-10 h-10 lg:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="20" height="20" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
+                        </div>
+        
+                        <!-- Dark mode switch placeholder -->
+                        <div class="w-10 h-10 lg:ml-2"></div>
+        
+                        <!-- History button -->
+                        <div class="flex items-center justify-center w-10 h-10" style="margin-right: -0.625rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="22" height="22" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><g ><path d="M12.01 6.01c-.55 0-1 .45-1 1V12a1 1 0 00.4.8l3 2.22a.985.985 0 001.39-.2.996.996 0 00-.21-1.4l-2.6-1.92V7.01c.02-.55-.43-1-.98-1z"></path><path d="M12.01 1.91c-5.33 0-9.69 4.16-10.05 9.4l-.29-.26a.997.997 0 10-1.34 1.48l1.97 1.79c.19.17.43.26.67.26s.48-.09.67-.26l1.97-1.79a.997.997 0 10-1.34-1.48l-.31.28c.34-4.14 3.82-7.41 8.05-7.41 4.46 0 8.08 3.63 8.08 8.09s-3.63 8.08-8.08 8.08c-2.18 0-4.22-.85-5.75-2.4a.996.996 0 10-1.42 1.4 10.02 10.02 0 007.17 2.99c5.56 0 10.08-4.52 10.08-10.08.01-5.56-4.52-10.09-10.08-10.09z"></path></g></g></svg>
+                        </div>
+                    </div>
+        
+                    <div v-cloak class="flex justify-end grow">
+                        <div id="retype-mobile-search-button"></div>
+                        <doc-search-desktop></doc-search-desktop>
+        
+                        <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                        <doc-history></doc-history>
+                    </div>
+                </div>
+            </div>
+        </header>
+    
+    
+        <div id="retype-container" class="container relative flex bg-white">
+            <!-- Sidebar Skeleton -->
+            <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+            
+                <div class="flex items-center h-16 px-6">
+                    <input class="w-full h-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded shadow-none text-sm focus:outline-none focus:border-filter-border-focus" type="text" placeholder="Filter">
+                </div>
+            
+                <div class="pl-6 mt-1 mb-4">
+                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                </div>
+            
+                <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar component -->
+            <doc-sidebar v-cloak>
+                <template #sidebar-footer>
+                    <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+            
+                        <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                            <nav>
+                                <ul class="flex flex-wrap justify-center items-center">
+                                    <li class="mr-6">
+                                        <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://ecoyield.io/">Home</a>
+                                    </li>
+            
+                                </ul>
+                            </nav>
+                        </div>
+            
+                        <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                            <span class="text-xs whitespace-nowrap">Powered by</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                        </a>
+                    </div>
+                </template>
+            </doc-sidebar>
+    
+            <div class="grow min-w-0 bg-body-bg">
+                <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+                <div class="flex">
+                    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+                        <main class="relative pb-12 lg:pt-2">
+                            <div class="retype-markdown" id="retype-content">
+                                <!-- Rendered if sidebar right is enabled -->
+                                <div id="retype-sidebar-right-toggle"></div>
+                                <!-- Page content  -->
+<doc-anchor-target id="master-protocol-specification-on-chain-private-credit" class="break-words">
+    <h1>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#master-protocol-specification-on-chain-private-credit">#</doc-anchor-trigger>
+        <span>Master Protocol Specification: On-Chain Private Credit</span>
+    </h1>
+</doc-anchor-target>
+<doc-anchor-target id="1-introduction--mission">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#1-introduction--mission">#</doc-anchor-trigger>
+        <span>1. Introduction &amp; Mission</span>
+    </h2>
+</doc-anchor-target>
+<p>The Protocol is a decentralized capital marketplace designed to bridge the gap between On-Chain Liquidity (DeFi) and Off-Chain Private Credit (Real World Assets).</p>
+<ul>
+<li><strong>The Problem:</strong> Traditional banks face a &quot;Fixed Cost Problem.&quot; It costs ~$50k-$100k to originate a structured finance deal, causing banks to ignore small-to-mid-cap borrowers (&lt;$5M).</li>
+<li><strong>The Solution:</strong> We replace manual banking operations with Smart Contract Standardization, IoT Oracles, and Legal Automation.</li>
+</ul>
+<p><strong>Core Value Proposition:</strong></p>
+<ul>
+<li><strong>For Borrowers:</strong> Revolving credit lines against illiquid private assets without selling equity.</li>
+<li><strong>For Lenders:</strong> Institutional-grade &quot;Senior Debt&quot; (via ecoUSD) or high-yield &quot;Junior Equity&quot; (via Lending Pools).</li>
+</ul>
+<doc-anchor-target id="2-technical-architecture-the-stack">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#2-technical-architecture-the-stack">#</doc-anchor-trigger>
+        <span>2. Technical Architecture (The Stack)</span>
+    </h2>
+</doc-anchor-target>
+<p>The protocol utilizes a three-layer &quot;On-Chain CLO&quot; (Collateralized Loan Obligation) architecture to tranche risk and aggregate liquidity.</p>
+<doc-anchor-target id="layer-1-the-aggregator-ecousd">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#layer-1-the-aggregator-ecousd">#</doc-anchor-trigger>
+        <span>Layer 1: The Aggregator (ecoUSD)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Type:</strong> ERC-4626 &quot;Fund of Funds&quot;.</li>
+<li><strong>Role:</strong> The Universal Senior Lender.</li>
+<li><strong>Mechanism:</strong> Aggregates passive stablecoin deposits. Maintains a ~10-20% Liquid Buffer (T-Bills) and deploys the remainder into the Senior Tranche of valid Lending Pools.</li>
+<li><strong>Safety:</strong> Protected by the Junior Equity buffer in each pool.</li>
+</ul>
+<doc-anchor-target id="layer-2-the-lending-engines-tranche-vaults">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#layer-2-the-lending-engines-tranche-vaults">#</doc-anchor-trigger>
+        <span>Layer 2: The Lending Engines (Tranche Vaults)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Type:</strong> Modified ERC-4626 with Dual-Tranche Accounting.</li>
+<li><strong>Role:</strong> Capital Formation &amp; Risk Slicing.</li>
+<li><strong>Junior Tranche:</strong> Public deposits. First-loss capital. Earns leveraged yield.</li>
+<li><strong>Senior Tranche:</strong> Restricted to ecoUSD. Fixed rate. Protected capital.</li>
+<li><strong>Liquidity:</strong> Uses an Interval Queue System (e.g., 90-day epochs) to match asset liability duration. Instant withdrawals are limited to prevent bank runs.</li>
+</ul>
+<doc-anchor-target id="layer-3-the-asset-wrappers-loan-managers">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#layer-3-the-asset-wrappers-loan-managers">#</doc-anchor-trigger>
+        <span>Layer 3: The Asset Wrappers (Loan Managers)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Type:</strong> Non-Upgradeable Single-Tenant Contracts (Clones).</li>
+<li><strong>Role:</strong> Collateral Isolation.</li>
+<li><strong>Mechanism:</strong> Each borrower deploys a unique LoanManager. It holds the tokenized collateral, manages the specific Debt/LTV, and acts as the &quot;Smart Wallet&quot; for the SPV.</li>
+<li><strong>Accounting:</strong> Uses Push Accounting. The Loan Manager queries the Pool for global index data but calculates solvency locally.</li>
+</ul>
+<doc-anchor-target id="3-eligible-collateral--asset-classes">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#3-eligible-collateral--asset-classes">#</doc-anchor-trigger>
+        <span>3. Eligible Collateral &amp; Asset Classes</span>
+    </h2>
+</doc-anchor-target>
+<p>While optimized for renewable energy, the protocol accepts any Income-Generating Private Asset that can be wrapped in a legal SPV and tokenized.</p>
+<doc-anchor-target id="primary-asset-class-special-purpose-vehicle-spv-equity">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#primary-asset-class-special-purpose-vehicle-spv-equity">#</doc-anchor-trigger>
+        <span>Primary Asset Class: Special Purpose Vehicle (SPV) Equity</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Asset:</strong> Tokenized Shares (ERC-3643) of an SPV.</li>
+<li><strong>Legal Basis:</strong> UCC Article 9 (Security Interest in Investment Property).</li>
+<li><strong>Why:</strong> By taking the shares, we control the entity and all its underlying rights (revenue, leases, licenses).</li>
+<li><strong>Examples:</strong>
+<ul>
+<li>Renewable Infrastructure: Solar, Wind, Battery Storage SPVs.</li>
+<li>Real Estate: Commercial or Residential Income Properties.</li>
+<li>SME Finance: Fleets of Vehicles, Heavy Machinery (Yellow Goods).</li>
+</ul>
+</li>
+</ul>
+<doc-anchor-target id="secondary-asset-class-tokenized-moveable-assets">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#secondary-asset-class-tokenized-moveable-assets">#</doc-anchor-trigger>
+        <span>Secondary Asset Class: Tokenized Moveable Assets</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Asset:</strong> Tokenized Title to specific physical goods.</li>
+<li><strong>Legal Basis:</strong> UCC Article 9 (Chattel) or Article 7 (Warehouse Receipts).</li>
+<li><strong>Constraint:</strong> Must be held by a bankruptcy-remote SPV or trusted Bailee.</li>
+<li><strong>Examples:</strong>
+<ul>
+<li>Compute: GPUs or Servers in a data center.</li>
+<li>Logistics: Shipping Containers or Railcars.</li>
+<li>Inventory: Commodities or Luxury Goods (if income-generating).</li>
+</ul>
+</li>
+</ul>
+<doc-anchor-target id="valuation-standard">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#valuation-standard">#</doc-anchor-trigger>
+        <span>Valuation Standard:</span>
+    </h3>
+</doc-anchor-target>
+<p>All assets must be valued via Discounted Cash Flow (DCF) methodologies, validated by either:</p>
+<ul>
+<li><strong>Whitelisted Auditors:</strong> For complex infrastructure.</li>
+<li><strong>IoT Oracles:</strong> For digital-native assets (e.g., Solar Inverters, GPU Hashrate).</li>
+</ul>
+<doc-anchor-target id="4-operational-workflows">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#4-operational-workflows">#</doc-anchor-trigger>
+        <span>4. Operational Workflows</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="41-origination-the-skin-in-the-game-rule">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#41-origination-the-skin-in-the-game-rule">#</doc-anchor-trigger>
+        <span>4.1 Origination (The &quot;Skin in the Game&quot; Rule)</span>
+    </h3>
+</doc-anchor-target>
+<p>To eliminate adverse selection, we rely on Sponsor Staking rather than bank diligence.</p>
+<ul>
+<li><strong>Originator Proposal:</strong> A Deal Sponsor proposes a pool.</li>
+<li><strong>Sponsor Bond:</strong> The Sponsor must deposit X% of the Loan Value into the Junior Tranche.</li>
+<li><strong>Lock-Up:</strong> This capital is locked. If the loan defaults, the Sponsor&#x27;s capital is slashed first.</li>
+</ul>
+<doc-anchor-target id="42-servicing-the-flow-of-funds">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#42-servicing-the-flow-of-funds">#</doc-anchor-trigger>
+        <span>4.2 Servicing (The Flow of Funds)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Revenue Generation:</strong> The Real World Asset generates fiat/revenue.</li>
+<li><strong>Repayment:</strong> The Borrower converts fiat to USDC and calls <code v-pre>repay()</code> on the LoanManager.</li>
+<li><strong>Waterfall Distribution:</strong>
+<ol>
+<li>Priority 1: Pay Senior Interest (ecoUSD).</li>
+<li>Priority 2: Fill Junior Interest (Leveraged Yield).</li>
+<li>Priority 3: Reduce Principal.</li>
+</ol>
+</li>
+</ul>
+<doc-anchor-target id="43-liquidation-two-tier-system">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#43-liquidation-two-tier-system">#</doc-anchor-trigger>
+        <span>4.3 Liquidation (Two-Tier System)</span>
+    </h3>
+</doc-anchor-target>
+<p><strong>Tier 1 (Market Liquidation):</strong></p>
+<ul>
+<li><strong>Trigger:</strong> Health Factor &lt; 1.0.</li>
+<li><strong>Actor:</strong> Public Keepers/Liquidators.</li>
+<li><strong>Action:</strong> Pay off 100% of debt to seize the collateral shares.</li>
+</ul>
+<p><strong>Tier 2 (Toxic Asset Resolution):</strong></p>
+<ul>
+<li><strong>Trigger:</strong> Default &gt; 30 Days (Market failed to clear).</li>
+<li><strong>Actor:</strong> Backstop DAO.</li>
+<li><strong>Action:</strong> Slash the Sponsor Bond. DAO buys the asset at a discount. Protocol writes off the remaining bad debt (Junior Lenders take a loss).</li>
+</ul>
+<doc-anchor-target id="5-legal-framework-the-moat">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#5-legal-framework-the-moat">#</doc-anchor-trigger>
+        <span>5. Legal Framework (The &quot;Moat&quot;)</span>
+    </h2>
+</doc-anchor-target>
+<p>The protocol relies on a &quot;Control &amp; Restructure&quot; strategy rather than physical seizure.</p>
+<doc-anchor-target id="51-perfection-via-control-ucc-article-9">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#51-perfection-via-control-ucc-article-9">#</doc-anchor-trigger>
+        <span>5.1 Perfection via Control (UCC Article 9)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>The Instrument:</strong> A perfected security interest in 100% of the Managing Member Interest of the Borrower SPV.</li>
+<li><strong>The Mechanism:</strong> &quot;Perfection by Control&quot; is achieved when the ERC-3643 tokens are transferred into the Protocol&#x27;s Vault Smart Contract.</li>
+<li><strong>The Filing:</strong> A UCC-1 Financing Statement is filed to establish priority over other creditors.</li>
+</ul>
+<doc-anchor-target id="52-stepped-in-governance">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#52-stepped-in-governance">#</doc-anchor-trigger>
+        <span>5.2 Stepped-In Governance</span>
+    </h3>
+</doc-anchor-target>
+<p>The Master Lending Agreement (MLA) grants the Protocol specific &quot;Springing Rights&quot; upon default:</p>
+<ul>
+<li><strong>Voting Rights Transfer:</strong> The Protocol gains 100% voting power of the SPV.</li>
+<li><strong>Management Removal:</strong> The Protocol can fire the existing manager.</li>
+<li><strong>Asset Sale:</strong> The Protocol can sell the SPV to a third party to recover funds.</li>
+</ul>
+<p><strong>Approved Jurisdictions:</strong></p>
+<ul>
+<li><strong>Primary:</strong> ADGM (Abu Dhabi), DIFC (Dubai), Delaware (USA), Wyoming (USA).</li>
+<li><strong>Requirement:</strong> Jurisdiction must recognize digital assets and allow &quot;Self-Help Remedies&quot; (enforcement without a court order).</li>
+</ul>
+<doc-anchor-target id="6-risk-management">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#6-risk-management">#</doc-anchor-trigger>
+        <span>6. Risk Management</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="61-the-cold-start-fix-minimum-ratio">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#61-the-cold-start-fix-minimum-ratio">#</doc-anchor-trigger>
+        <span>6.1 The Cold Start Fix (Minimum Ratio)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Constraint:</strong> ecoUSD (Senior) funds cannot enter a pool unless the Senior-to-Junior Ratio is healthy (e.g., 4:1).</li>
+<li><strong>Implication:</strong> Junior/Sponsor capital must arrive before Senior capital.</li>
+</ul>
+<doc-anchor-target id="62-the-interest-rate-kink">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#62-the-interest-rate-kink">#</doc-anchor-trigger>
+        <span>6.2 The Interest Rate &quot;Kink&quot;</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Model:</strong> Two-stage linear curve.</li>
+<li><strong>Behavior:</strong>
+<ul>
+<li>Utilization &lt; 80%: Low, stable rates (4-8%).</li>
+<li>Utilization &gt; 80%: Sharp spike to discourage hoarding liquidity.</li>
+<li>Utilization &gt; 85%: Borrowing Freeze. No new loans allowed until liquidity returns.</li>
+</ul>
+</li>
+</ul>
+<doc-anchor-target id="63-oracle-guardrails">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#63-oracle-guardrails">#</doc-anchor-trigger>
+        <span>6.3 Oracle Guardrails</span>
+    </h3>
+</doc-anchor-target>
+<p>To prevent &quot;Oracle Attacks&quot; where an auditor inflates asset value:</p>
+<ul>
+<li><strong>Implied Floor Check:</strong> <code v-pre>MaxValuation = TrailingCashFlow / CapRate</code>.</li>
+<li>If the Auditor&#x27;s price exceeds the math-based floor by &gt;25%, the update is rejected on-chain.</li>
+</ul>
+
+                                
+                                <!-- Required only on API pages -->
+                                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+                            </div>
+                            <footer id="retype-content-footer" class="clear-both">
+                            
+                            </footer>
+                        </main>
+                
+                        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+                            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                                <div id="retype-footer-links" class="print:hidden">
+                                    <ul class="flex flex-wrap items-center text-sm">
+                                    </ul>
+                                </div>
+                                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link-weight text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                            </footer>
+                        </div>
+                    </div>
+                
+                    <!-- Rendered if sidebar right is enabled -->
+                    <!-- Sidebar right skeleton-->
+                    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:transform-none sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+                        <div class="pl-5">
+                            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                        </div>
+                    </div>
+                
+                    <!-- User should be able to hide sidebar right -->
+                    <doc-sidebar-right v-cloak></doc-sidebar-right>
+                </div>
+
+            </div>
+        </div>
+    
+        <doc-search-mobile></doc-search-mobile>
+        <doc-back-to-top></doc-back-to-top>
+    </div>
+
+
+    <div id="retype-overlay-target"></div>
+
+    <script data-cfasync="false">window.__DOCS__ = { "title": "Master Protocol Specification: On-Chain Private Credit", level: 2, icon: "file", hasPrism: false, hasMermaid: false, hasMath: false, tocDepth: 23 }</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="3.11.0.823361702306">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 3.11.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Product Requirements Document: RWA Revolving Credit Protocol</title>
+    <meta name="title" content="Product Requirements Document: RWA Revolving Credit Protocol">
+    <meta name="description" content="Holders of tokenized renewable energy equity (Restricted Securities) face a liquidity trap; they cannot sell easily on secondary markets due to...">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://docs.ecoyield.io/private/prd/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://docs.ecoyield.io/private/prd/">
+    <meta property="og:title" content="Product Requirements Document: RWA Revolving Credit Protocol">
+    <meta property="og:description" content="Holders of tokenized renewable energy equity (Restricted Securities) face a liquidity trap; they cannot sell easily on secondary markets due to...">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://docs.ecoyield.io/private/prd/">
+    <meta property="twitter:title" content="Product Requirements Document: RWA Revolving Credit Protocol">
+    <meta property="twitter:description" content="Holders of tokenized renewable energy equity (Restricted Securities) face a liquidity trap; they cannot sell easily on secondary markets due to...">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link href="../../resources/css/retype.css?v=3.11.0.823361702306" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../resources/js/config.js?v=3.11.0.823361702306" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/retype.js?v=3.11.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=3.11.0.823361702306" data-turbo-eval="false" defer></script>
+    <link href="../../resources/css/katex.css?v=3.11.0" rel="stylesheet">
+    <script id="katex-js" data-cfasync="false" src="../../resources/js/katex.js?v=3.11.0" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+        <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+    
+        <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+            <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+                <!-- Mobile menu button skeleton -->
+                <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-none rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+                <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+        
+                <!-- Logo -->
+                <div class="flex items-center justify-between h-full py-2 md:w-75">
+                    <div class="flex items-center px-2 md:px-6">
+                        <a id="retype-branding-logo" href="../../" class="flex items-center leading-snug text-2xl">
+                            <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">EcoYield</span>
+                        </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
+                    </div>
+        
+                    <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+                </div>
+        
+                <div class="flex justify-between md:grow">
+                    <!-- Top Nav -->
+                    <nav id="retype-header-nav" class="hidden md:flex">
+                        <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                            <li class="mr-6">
+                                <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://ecoyield.io/">Home</a>
+                            </li>
+        
+                        </ul>
+                    </nav>
+        
+                    <!-- Header Right Skeleton -->
+                    <div v-cloak class="flex justify-end grow skeleton">
+        
+                        <!-- Search input mock -->
+                        <div class="relative hidden w-40 lg:block lg:max-w-sm lg:ml-auto">
+                            <div class="absolute flex items-center justify-center h-full pl-3 dark:text-dark-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="icon-base" width="16" height="16" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 1px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
+                            </div>
+                            <input class="w-full h-10 placeholder-search-placeholder transition-colors duration-200 ease-in bg-search-bg border border-transparent rounded md:text-sm hover:border-search-border-hover focus:outline-none focus:border-search-border-focus" style="padding: 0.625rem 0.75rem 0.625rem 2rem" type="text" placeholder="Search">
+                        </div>
+        
+                        <!-- Mobile search button -->
+                        <div class="flex items-center justify-center w-10 h-10 lg:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="20" height="20" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
+                        </div>
+        
+                        <!-- Dark mode switch placeholder -->
+                        <div class="w-10 h-10 lg:ml-2"></div>
+        
+                        <!-- History button -->
+                        <div class="flex items-center justify-center w-10 h-10" style="margin-right: -0.625rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="22" height="22" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><g ><path d="M12.01 6.01c-.55 0-1 .45-1 1V12a1 1 0 00.4.8l3 2.22a.985.985 0 001.39-.2.996.996 0 00-.21-1.4l-2.6-1.92V7.01c.02-.55-.43-1-.98-1z"></path><path d="M12.01 1.91c-5.33 0-9.69 4.16-10.05 9.4l-.29-.26a.997.997 0 10-1.34 1.48l1.97 1.79c.19.17.43.26.67.26s.48-.09.67-.26l1.97-1.79a.997.997 0 10-1.34-1.48l-.31.28c.34-4.14 3.82-7.41 8.05-7.41 4.46 0 8.08 3.63 8.08 8.09s-3.63 8.08-8.08 8.08c-2.18 0-4.22-.85-5.75-2.4a.996.996 0 10-1.42 1.4 10.02 10.02 0 007.17 2.99c5.56 0 10.08-4.52 10.08-10.08.01-5.56-4.52-10.09-10.08-10.09z"></path></g></g></svg>
+                        </div>
+                    </div>
+        
+                    <div v-cloak class="flex justify-end grow">
+                        <div id="retype-mobile-search-button"></div>
+                        <doc-search-desktop></doc-search-desktop>
+        
+                        <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                        <doc-history></doc-history>
+                    </div>
+                </div>
+            </div>
+        </header>
+    
+    
+        <div id="retype-container" class="container relative flex bg-white">
+            <!-- Sidebar Skeleton -->
+            <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+            
+                <div class="flex items-center h-16 px-6">
+                    <input class="w-full h-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded shadow-none text-sm focus:outline-none focus:border-filter-border-focus" type="text" placeholder="Filter">
+                </div>
+            
+                <div class="pl-6 mt-1 mb-4">
+                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                </div>
+            
+                <div class="shrink-0 mt-auto bg-transparent dark:border-base-border">
+                    <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                        <span class="text-xs whitespace-nowrap">Powered by</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar component -->
+            <doc-sidebar v-cloak>
+                <template #sidebar-footer>
+                    <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+            
+                        <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                            <nav>
+                                <ul class="flex flex-wrap justify-center items-center">
+                                    <li class="mr-6">
+                                        <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://ecoyield.io/">Home</a>
+                                    </li>
+            
+                                </ul>
+                            </nav>
+                        </div>
+            
+                        <a class="flex items-center justify-center flex-nowrap h-16 text-gray-350 dark:text-dark-400 hover:text-gray-600 dark:hover:text-dark-300 transition-colors duration-150 ease-in docs-powered-by" target="_blank" href="https://retype.com/" rel="noopener">
+                            <span class="text-xs whitespace-nowrap">Powered by</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" fill="currentColor" width="96" height="20" overflow="visible"><path d="M0 0v20h13.59V0H0zm11.15 17.54H2.44V2.46h8.71v15.08zM15.8 20h2.44V4.67L15.8 2.22zM20.45 6.89V20h2.44V9.34z"/><g><path d="M40.16 8.44c0 1.49-.59 2.45-1.75 2.88l2.34 3.32h-2.53l-2.04-2.96h-1.43v2.96h-2.06V5.36h3.5c1.43 0 2.46.24 3.07.73s.9 1.27.9 2.35zm-2.48 1.1c.26-.23.38-.59.38-1.09 0-.5-.13-.84-.4-1.03s-.73-.28-1.39-.28h-1.54v2.75h1.5c.72 0 1.2-.12 1.45-.35zM51.56 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92h4.74v1.83h-6.79V5.36h6.64zM60.09 7.15v7.48h-2.06V7.15h-2.61V5.36h7.28v1.79h-2.61zM70.81 14.64h-2.06v-3.66l-3.19-5.61h2.23l1.99 3.45 1.99-3.45H74l-3.19 5.61v3.66zM83.99 6.19c.65.55.97 1.4.97 2.55s-.33 1.98-1 2.51-1.68.8-3.04.8h-1.23v2.59h-2.06V5.36h3.26c1.42 0 2.45.28 3.1.83zm-1.51 3.65c.25-.28.37-.69.37-1.22s-.16-.92-.48-1.14c-.32-.23-.82-.34-1.5-.34H79.7v3.12h1.38c.68 0 1.15-.14 1.4-.42zM95.85 5.36V7.2h-4.59v1.91h4.13v1.76h-4.13v1.92H96v1.83h-6.79V5.36h6.64z"/></g></svg>
+                        </a>
+                    </div>
+                </template>
+            </doc-sidebar>
+    
+            <div class="grow min-w-0 bg-body-bg">
+                <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+                <div class="flex">
+                    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+                        <main class="relative pb-12 lg:pt-2">
+                            <div class="retype-markdown" id="retype-content">
+                                <!-- Rendered if sidebar right is enabled -->
+                                <div id="retype-sidebar-right-toggle"></div>
+                                <!-- Page content  -->
+<doc-anchor-target id="product-requirements-document-rwa-revolving-credit-protocol" class="break-words">
+    <h1>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#product-requirements-document-rwa-revolving-credit-protocol">#</doc-anchor-trigger>
+        <span>Product Requirements Document: RWA Revolving Credit Protocol</span>
+    </h1>
+</doc-anchor-target>
+<doc-anchor-target id="1-the-lending-market-permissioned--abstracted">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#1-the-lending-market-permissioned--abstracted">#</doc-anchor-trigger>
+        <span>1. The Lending Market (Permissioned &amp; Abstracted)</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>Holders of tokenized renewable energy equity (Restricted Securities) face a liquidity trap; they cannot sell easily on secondary markets due to regulatory friction. Retail DeFi investors seek real-world yields but cannot access these private deals directly. This module connects the two via a permissioned lending pool.</p>
+<doc-anchor-target id="users--people-involved">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#users--people-involved">#</doc-anchor-trigger>
+        <span>Users / People Involved</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Retail Lenders (LPs):</strong> Provide USDC liquidity.</li>
+<li><strong>Whitelisted Borrowers:</strong> Any entity (Project Co, Institutional Investor, HNW Individual) holding the <code v-pre>RWA_HOLDER_ROLE</code> on the asset registry.</li>
+<li><strong>RWA Issuer:</strong> The entity managing the whitelist.</li>
+</ul>
+<doc-anchor-target id="stories">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#stories">#</doc-anchor-trigger>
+        <span>Stories</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>As a Retail Lender:</strong> I want to deposit USDC into a vault to earn yield backed by energy revenue, knowing my funds are protected from &quot;bank runs&quot; by epoch locks.</li>
+<li><strong>As a Whitelisted Borrower:</strong> I want to borrow USDC against my shares to fund operations or personal liquidity without selling my equity position.</li>
+<li><strong>As a Project Company:</strong> I want to use my treasury shares to open a credit line to fund new construction.</li>
+</ul>
+<doc-anchor-target id="requirements-and-specifications">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#requirements-and-specifications">#</doc-anchor-trigger>
+        <span>Requirements and Specifications</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Asset Standard (ERC-3643):</strong> The collateral tokens must strictly adhere to the ERC-3643 (T-REX) standard. The protocol must integrate with the token&#x27;s <code v-pre>IdentityRegistry</code> to validate investor eligibility on-chain.</li>
+<li><strong>Vault Standard:</strong> Must adhere to ERC-4626 standard for composability.</li>
+<li><strong>Epoch Liquidity:</strong> Withdrawals are not instant. Requests are queued and processed at the end of an epoch (e.g., 90 days) to match the illiquidity of the underlying asset.</li>
+<li><strong>Permissioned Borrowing (Compliance Checks):</strong>
+<ul>
+<li><strong>Borrower Check:</strong> The <code v-pre>borrow()</code> function calls <code v-pre>IdentityRegistry.isVerified(msg.sender)</code> before execution.</li>
+<li><strong>Protocol Whitelisting:</strong> The Protocol smart contract itself must be registered as a valid &quot;agent&quot; or verified holder in the ERC-3643 IdentityRegistry to receive collateral pledges without the token contract reverting the transfer.</li>
+</ul>
+</li>
+<li><strong>Abstracted Vaults:</strong> The system must support <code v-pre>n</code> distinct borrowers. Borrowing capacity is isolated per user; one user&#x27;s default does not liquidate another user&#x27;s collateral.</li>
+</ul>
+<doc-anchor-target id="configurable-parameters">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#configurable-parameters">#</doc-anchor-trigger>
+        <span>Configurable Parameters</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><code v-pre>EPOCH_DURATION</code>: Time in seconds (e.g., 7,776,000 for 90 days).</li>
+<li><code v-pre>MAX_POOL_CAP</code>: Global limit on USDC deposits (safety cap).</li>
+<li><code v-pre>MIN_DEPOSIT</code>: Minimum USDC to prevent dust spam.</li>
+</ul>
+<doc-anchor-target id="financial-model-considerations">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#financial-model-considerations">#</doc-anchor-trigger>
+        <span>Financial Model Considerations</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Utilization Rate:</strong> High utilization (90%+) increases yield for lenders but creates liquidity risk at epoch end.</li>
+<li><strong>Interest Rate Curve:</strong> Must be steeper than standard DeFi. If the pool is dry, rates must spike to discourage holding debt.</li>
+</ul>
+<doc-anchor-target id="interest-rate-model-specification-the-kink--circuit-breaker">
+    <h4>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#interest-rate-model-specification-the-kink--circuit-breaker">#</doc-anchor-trigger>
+        <span>Interest Rate Model Specification (The Kink &amp; Circuit Breaker)</span>
+    </h4>
+</doc-anchor-target>
+<p>To control liquidity without central planning, the protocol uses a Two-Stage Linear Interest Rate Curve combined with a Hard Borrowing Freeze. This creates a soft price floor when liquidity is abundant, a punitive price ceiling when liquidity is scarce, and a strict wall to prevent insolvency.</p>
+<p><strong>Variables:</strong></p>
+<ul>
+<li><span class="math">U</span>: Current Utilization Rate (<span class="math">\frac{TotalBorrowed}{TotalDeposits}</span>)</li>
+<li><span class="math">U_{optimal}</span>: The Target Utilization (The Kink).</li>
+<li><span class="math">R_{base}</span>: Minimum interest rate (at 0% utilization).</li>
+<li><span class="math">R_{slope1}</span>: Rate increase factor below the kink (Slow/Normal).</li>
+<li><span class="math">R_{slope2}</span>: Rate increase factor above the kink (Aggressive/Punitive).</li>
+</ul>
+<p><strong>The Formula:</strong></p>
+<p><em>Normal Operations (<span class="math">U \le U_{optimal}</span>):</em>
+<span class="math">R_{borrow} = R_{base} + \frac{U}{U_{optimal}} \times R_{slope1}</span></p>
+<p><em>Liquidity Crunch (<span class="math">U &gt; U_{optimal}</span>):</em>
+<span class="math">R_{borrow} = R_{base} + R_{slope1} + \frac{U - U_{optimal}}{1 - U_{optimal}} \times R_{slope2}</span></p>
+<p><strong>Recommended Parameter Values:</strong></p>
+<ul>
+<li><span class="math">U_{optimal}</span> (Kink): 80% (Conservative target to ensure withdrawal liquidity)</li>
+<li><span class="math">R_{base}</span>: 4% (Base cost of capital)</li>
+<li><span class="math">R_{slope1}</span>: 4% (At 80% utilization, Rate = 4% + 4% = 8%)</li>
+<li><span class="math">R_{slope2}</span>: 100% (At 100% utilization, Rate = 8% + 100% = 108%)</li>
+</ul>
+<p><strong>Behavior &amp; Circuit Breaker:</strong></p>
+<ul>
+<li><strong>Stable State (0-80%):</strong> Borrowing costs remain stable (~4-8%).</li>
+<li><strong>Warning Zone (80-85%):</strong> Interest rates begin to spike aggressively (crossing the Kink) to discourage new loans naturally.</li>
+<li><strong>Circuit Breaker (Borrowing Freeze):</strong> When Utilization &gt;= 85% (Configurable), the <code v-pre>borrow()</code> function reverts. New loans are impossible.</li>
+<li><strong>Punitive State (85-100%):</strong> Utilization can only drift higher due to interest accrual. In this zone, rates approach 100% APY to force repayments.</li>
+</ul>
+<doc-anchor-target id="liquidity-management--withdrawal-risk-specification">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#liquidity-management--withdrawal-risk-specification">#</doc-anchor-trigger>
+        <span>Liquidity Management &amp; Withdrawal Risk Specification</span>
+    </h3>
+</doc-anchor-target>
+<p>This section defines the protocols for managing asset-liability mismatch risks. Due to the illiquid nature of RWA collateral, the protocol cannot guarantee instant liquidity. Withdrawal fulfillment is strictly contingent upon available liquid reserves within the pool.</p>
+<p><strong>Liquidity Source Hierarchy:</strong></p>
+<ol>
+<li><strong>Utilization Cap (Standing Buffer):</strong> The protocol enforces a hard cap on the Lending Pool utilization rate (e.g., 85%). The remaining portion (15%) is held as idle USDC to service immediate withdrawal requests.</li>
+<li><strong>Epoch Entry/Exit Matching:</strong> At the end of an epoch, pending deposit requests (new inflows) are matched against pending withdrawal requests (outflows). New capital is used to satisfy exiting lenders before increasing lending capacity.</li>
+<li><strong>Repayment Accumulation:</strong> Principal and interest repayments collected via the Repayment Router throughout the epoch are sequestered in the pool. This capital is prioritized for withdrawals rather than being re-lent during the final X days of an epoch.</li>
+</ol>
+<p><strong>Liquidity Shortfall Protocols:</strong>
+In the event that aggregate withdrawal demand exceeds the total liquidity available from the sources above, the following logic executes:</p>
+<ul>
+<li><strong>Rollover Mechanism:</strong> Unfulfilled withdrawal requests are automatically queued for the subsequent epoch.</li>
+<li><strong>Pro-Rata Allocation:</strong> Available liquidity is distributed proportionally among all pending withdrawal requests based on request size relative to total demand.</li>
+<li><strong>Utilization-Based Rate Scaling:</strong> The interest rate model triggers a steep curve increase when utilization exceeds the target threshold. This incentivizes borrowers to repay debt via external capital refinancing.</li>
+</ul>
+<p><strong>Risk Disclosure Requirement:</strong>
+The frontend interface and Terms of Service must explicitly categorize withdrawals as &quot;Conditional on Liquidity.&quot; The system does not guarantee &quot;Exit at Will,&quot; but rather &quot;Exit when Liquid.&quot;</p>
+<hr>
+<doc-anchor-target id="2-the-mechanics-revolving-credit--dsra">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#2-the-mechanics-revolving-credit--dsra">#</doc-anchor-trigger>
+        <span>2. The Mechanics (Revolving Credit &amp; DSRA)</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background-1">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>Unlike a standard term loan (borrow once, pay later), this system functions as a Revolving Credit Facility (RCF). Revenue from the asset automatically pays down debt, effectively &quot;reloading&quot; the borrower&#x27;s capacity to borrow again for new projects (Capex).</p>
+<doc-anchor-target id="users--people-involved-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#users--people-involved-1">#</doc-anchor-trigger>
+        <span>Users / People Involved</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Borrower:</strong> Manages their LTV and credit line.</li>
+<li><strong>Risk Manager (Admin):</strong> Monitors portfolio health.</li>
+</ul>
+<doc-anchor-target id="stories-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#stories-1">#</doc-anchor-trigger>
+        <span>Stories</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>As a Borrower:</strong> I want my project revenue to automatically pay down my debt so I don&#x27;t have to manually manage repayments.</li>
+<li><strong>As a Borrower:</strong> I want to borrow more money immediately after my debt is reduced, using the restored LTV to fund new assets.</li>
+</ul>
+<doc-anchor-target id="requirements-and-specifications-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#requirements-and-specifications-1">#</doc-anchor-trigger>
+        <span>Requirements and Specifications</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Credit Limit Logic:</strong> Borrowing power is dynamic. <code v-pre>Available = (Collateral * MaxLTV) - CurrentDebt</code>.</li>
+<li><strong>Debt Service Reserve Account (DSRA):</strong> A mandatory sub-balance within the user&#x27;s vault.
+<ul>
+<li><strong>Logic:</strong> Before any principal repayment, the DSRA must hold X% of the outstanding debt.</li>
+<li><strong>Critique:</strong> This traps capital but prevents default during revenue/cash-flow delays.</li>
+</ul>
+</li>
+<li><strong>LTV Check:</strong> Performed atomically before any <code v-pre>borrow()</code> or <code v-pre>withdraw()</code> action.</li>
+<li><strong>Solvency Logic:</strong> Debt is denominated in USDC. Collateral is denominated in ERC-3643 RWA Shares * Oracle Price.</li>
+</ul>
+<doc-anchor-target id="nav-valuation-specification-oracle-logic">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#nav-valuation-specification-oracle-logic">#</doc-anchor-trigger>
+        <span>NAV Valuation Specification (Oracle Logic)</span>
+    </h3>
+</doc-anchor-target>
+<p>Since renewable energy assets are depreciating on accounting books but appreciating in cash-flow value, the protocol rejects &quot;Book Value&quot; in favor of Discounted Cash Flow (DCF).</p>
+<ul>
+<li><strong>Primary Source (The Auditor):</strong>
+<ul>
+<li>The protocol accepts NAV updates signed by a Whitelisted Auditor (e.g., Third-Party accounting firm).</li>
+<li><strong>Definition:</strong> NAV is defined as the Net Present Value (NPV) of future Power Purchase Agreement (PPA) revenues minus operating costs.</li>
+</ul>
+</li>
+<li><strong>Secondary Guardrail (The Cash-Flow Check):</strong>
+<ul>
+<li>To prevent the Auditor/Issuer from fraudulently inflating the price to borrow more, the smart contract calculates an Implied Floor Price:</li>
+<li><code v-pre>ImpliedPrice = Trailing_12_Month_CashFlow / Market_Cap_Rate</code> (e.g., 8%).</li>
+<li><strong>Rejection Logic:</strong> If <code v-pre>Auditor_Price &gt; (ImpliedPrice * IMPLIED_FLOOR_PRICE_SCALAR)</code>, the update is <strong>REJECTED</strong>.</li>
+<li><strong>Effect:</strong> The system does not allow the valuation to deviate more than a configured margin from the reality of the actual cash flow passing through the protocol.</li>
+</ul>
+</li>
+</ul>
+<doc-anchor-target id="configurable-parameters-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#configurable-parameters-1">#</doc-anchor-trigger>
+        <span>Configurable Parameters</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><code v-pre>MAX_LTV</code>: Maximum Loan-to-Value ratio (e.g., 50%).</li>
+<li><code v-pre>LIQUIDATION_THRESHOLD</code>: LTV trigger for seizure (e.g., 65%).</li>
+<li><code v-pre>RESERVE_RATIO</code>: % of Principal required in DSRA (e.g., 10%).</li>
+<li><code v-pre>IMPLIED_FLOOR_PRICE_SCALAR</code>: The multiplier applied to the cashflow-derived price to set the maximum acceptable Auditor price (e.g., 1.25 for a 25% buffer).</li>
+</ul>
+<doc-anchor-target id="financial-model-considerations-1">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#financial-model-considerations-1">#</doc-anchor-trigger>
+        <span>Financial Model Considerations</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>The Construction Gap:</strong> If a borrower re-borrows to build assets that take 6 months to come online, their Debt/EBITDA ratio worsens temporarily. The model relies on the existing asset portfolio to carry the debt service of the new construction.</li>
+<li><strong>Reserve Drag:</strong> The DSRA reduces the effective LTV. A 50% LTV with a 10% Reserve is effectively a 45% Net LTV.</li>
+</ul>
+<hr>
+<doc-anchor-target id="3-the-engine-repayment-router--waterfall">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#3-the-engine-repayment-router--waterfall">#</doc-anchor-trigger>
+        <span>3. The Engine (Repayment Router &amp; Waterfall)</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background-2">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>While the loan is strictly secured by the underlying shares, the operational flow relies on voluntary repayments by the borrower, rather than a forced revenue sweep. The Router standardizes these payments for efficient distribution.</p>
+<doc-anchor-target id="users--people-involved-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#users--people-involved-2">#</doc-anchor-trigger>
+        <span>Users / People Involved</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>The Protocol (Contract):</strong> Receives funds.</li>
+<li><strong>The Borrower (Issuer):</strong> Initiates voluntary payments.</li>
+</ul>
+<doc-anchor-target id="stories-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#stories-2">#</doc-anchor-trigger>
+        <span>Stories</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>As the Protocol:</strong> I need to process voluntary repayments (ad-hoc) using efficient distribution logic.</li>
+<li><strong>As a Borrower:</strong> I want to make a voluntary &quot;Payment on Account&quot; to reduce my interest burden.</li>
+</ul>
+<doc-anchor-target id="requirements-and-specifications-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#requirements-and-specifications-2">#</doc-anchor-trigger>
+        <span>Requirements and Specifications</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Repayment Mechanism (Trust-Based):</strong>
+<ul>
+<li>The protocol does NOT intercept revenue at the Issuer level (Trustless).</li>
+<li>Instead, the protocol relies on the Borrower manually sending USDC to the <code v-pre>RepaymentRouter</code>.</li>
+<li><strong>Critique:</strong> This introduces &quot;Cash Drag&quot; (Borrower holds cash before paying) and &quot;Flight Risk&quot; (Borrower could pocket the cash). The Security Interest (Section 6) is the only mitigation.</li>
+</ul>
+</li>
+<li><strong>Global Index Pattern:</strong> Even though payments are manual, the protocol uses the &quot;Cumulative Cash Flow Per Share&quot; pattern to track repayments against specific vaults.</li>
+<li><strong>Waterfall Priority Stack:</strong>
+<ol>
+<li><strong>Interest:</strong> Pay lenders.</li>
+<li><strong>Reserve:</strong> Top up DSRA to <code v-pre>RESERVE_RATIO</code>.</li>
+<li><strong>Principal:</strong> 100% of remainder reduces debt.</li>
+<li><strong>Payout:</strong> If <code v-pre>Debt == 0</code>, send USDC to user wallet.</li>
+</ol>
+</li>
+</ul>
+<doc-anchor-target id="configurable-parameters-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#configurable-parameters-2">#</doc-anchor-trigger>
+        <span>Configurable Parameters</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><code v-pre>PROTOCOL_FEE</code>: % taken from the gross repayment for the treasury (optional).</li>
+<li><code v-pre>DUST_THRESHOLD</code>: Minimum amount worth processing.</li>
+</ul>
+<doc-anchor-target id="financial-model-considerations-2">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#financial-model-considerations-2">#</doc-anchor-trigger>
+        <span>Financial Model Considerations</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Yield Trap:</strong> If the Borrower stops paying, the engine stops repaying debt. Interest continues to accrue. The LTV rises until liquidation. The Engine cannot save a failing asset; it can only manage a performing one.</li>
+</ul>
+<hr>
+<doc-anchor-target id="4-the-automation-keepers">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#4-the-automation-keepers">#</doc-anchor-trigger>
+        <span>4. The Automation (Keepers)</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background-3">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>Smart contracts are passive. A borrower&#x27;s LTV does not improve until the repayment is actually applied to their debt. We need external agents to &quot;crank&quot; the system to ensure data freshness and prevent unfair liquidations.</p>
+<doc-anchor-target id="users--people-involved-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#users--people-involved-3">#</doc-anchor-trigger>
+        <span>Users / People Involved</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Keeper Bots:</strong> External scripts running on servers/cloud functions.</li>
+<li><strong>Liquidators:</strong> Regulated entities watching for defaults.</li>
+</ul>
+<doc-anchor-target id="stories-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#stories-3">#</doc-anchor-trigger>
+        <span>Stories</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>As a Keeper:</strong> I want to monitor the protocol for pending cash flows and execute the distribution transaction if the fee covers my gas cost + profit.</li>
+<li><strong>As a Liquidator:</strong> I want to be notified immediately if a borrower is solvent on paper but insolvent on cash flow (Reserve empty).</li>
+</ul>
+<doc-anchor-target id="requirements-and-specifications-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#requirements-and-specifications-3">#</doc-anchor-trigger>
+        <span>Requirements and Specifications</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Incentive Mechanism:</strong> The <code v-pre>distribute(user)</code> function must pay the caller.
+<ul>
+<li><strong>Source:</strong> Deducted from the User&#x27;s incoming cash allocation.</li>
+<li><strong>Fee Logic:</strong> <code v-pre>Fee = (GasUsed * GasPrice) + FixedPremium</code>.</li>
+</ul>
+</li>
+<li><strong>Profitability Check:</strong> The transaction must revert or be skipped if <code v-pre>PendingCash &lt; Fee</code>, preventing value destruction on small payments.</li>
+<li><strong>Liquidation Bot:</strong> A separate role that monitors <code v-pre>HealthFactor</code>. If <code v-pre>Health &lt; 1.0</code>, it calls <code v-pre>liquidate()</code>, initiating the OTC seizure process.</li>
+</ul>
+<doc-anchor-target id="configurable-parameters-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#configurable-parameters-3">#</doc-anchor-trigger>
+        <span>Configurable Parameters</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><code v-pre>FIXED_PREMIUM</code>: The profit margin for Keepers (e.g., 2 USDC).</li>
+<li><code v-pre>MAX_FEE_PCT</code>: Cap on keeper fees (e.g., Max 5% of cash flow) to protect borrowers.</li>
+</ul>
+<doc-anchor-target id="financial-model-considerations-3">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#financial-model-considerations-3">#</doc-anchor-trigger>
+        <span>Financial Model Considerations</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Gas Price Volatility:</strong> If gas spikes (e.g., L1 congestion), the <code v-pre>FixedPremium</code> might be insufficient. Cash flows might sit &quot;pending&quot; until gas drops.
+<ul>
+<li><strong>Mitigation:</strong> This architecture is strongly recommended for L2 deployment (Arbitrum/Optimism/Base) where gas is negligible.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<doc-anchor-target id="5-the-backstop-dao-last-resort">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#5-the-backstop-dao-last-resort">#</doc-anchor-trigger>
+        <span>5. The Backstop DAO (Last Resort)</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background-4">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background-4">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>The Lending Pool cannot perform complex asset restructuring (foreclosure, repairs, legal battles). The Backstop DAO acts as the &quot;Buyer of Last Resort&quot; for toxic assets that the public market refuses to liquidate.</p>
+<doc-anchor-target id="users--people-involved-4">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#users--people-involved-4">#</doc-anchor-trigger>
+        <span>Users / People Involved</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Public Liquidators:</strong> First line of defense. Hedge funds or arbitrageurs who liquidate solvent defaults for a profit.</li>
+<li><strong>DAO Governors:</strong> Vote on whether to purchase &quot;Toxic&quot; assets (where Debt &gt; Asset Value).</li>
+</ul>
+<doc-anchor-target id="liquidation-hierarchy">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#liquidation-hierarchy">#</doc-anchor-trigger>
+        <span>Liquidation Hierarchy</span>
+    </h3>
+</doc-anchor-target>
+<p><strong>Tier 1: Open Liquidation (Market-Led)</strong></p>
+<ul>
+<li><strong>Condition:</strong> <code v-pre>HealthFactor &lt; 1.0</code>.</li>
+<li><strong>Action:</strong> Any verified user can call <code v-pre>liquidate()</code>.</li>
+<li><strong>Requirement:</strong> Must repay 100% of the debt.</li>
+<li><strong>Outcome:</strong> Pool is made whole. Liquidator takes the asset.</li>
+</ul>
+<p><strong>Tier 2: Toxic Asset Resolution (DAO-Led)</strong></p>
+<ul>
+<li><strong>Condition:</strong> <code v-pre>TimeSinceDefault &gt; 30 Days</code> (Market failed to clear the asset).</li>
+<li><strong>Action:</strong> The DAO Admin calls <code v-pre>resolveBadDebt(bidAmount)</code>.</li>
+<li><strong>Requirement:</strong> DAO pays a discounted amount (e.g., 50% of debt).</li>
+<li><strong>Outcome:</strong>
+<ul>
+<li>Pool accepts the partial payment.</li>
+<li>Pool <strong>Writes Off</strong> the remaining debt (Realized Loss for Retail Lenders).</li>
+<li>DAO takes the asset to restructure off-chain.</li>
+</ul>
+</li>
+</ul>
+<doc-anchor-target id="financial-model-considerations-4">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#financial-model-considerations-4">#</doc-anchor-trigger>
+        <span>Financial Model Considerations</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Principal Loss:</strong> This section explicitly defines how retail investors lose money. If Tier 2 is triggered, the vUSDC share price drops.</li>
+</ul>
+<hr>
+<doc-anchor-target id="6-legal-framework">
+    <h2>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#6-legal-framework">#</doc-anchor-trigger>
+        <span>6. Legal Framework</span>
+    </h2>
+</doc-anchor-target>
+<doc-anchor-target id="background-5">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#background-5">#</doc-anchor-trigger>
+        <span>Background</span>
+    </h3>
+</doc-anchor-target>
+<p>The on-chain interactions (deposit, borrow, liquidation) are the technical execution of a binding off-chain legal agreement. The smart contract acts as the perfection mechanism for the lender&#x27;s security interest.</p>
+<doc-anchor-target id="onboarding--share-conversion-class-a-to-class-t">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#onboarding--share-conversion-class-a-to-class-t">#</doc-anchor-trigger>
+        <span>Onboarding &amp; Share Conversion (Class A to Class T)</span>
+    </h3>
+</doc-anchor-target>
+<p>Unlike public equities, transferring private shares is administratively burdensome. To facilitate high-velocity DeFi interactions without constant manual oversight, the protocol uses a Re-designation model rather than mint/burn.</p>
+<p><strong>1. The Conversion Process:</strong></p>
+<ul>
+<li><strong>Action:</strong> The Shareholder surrenders their &quot;Class A&quot; paper certificate to the Company.</li>
+<li><strong>Re-designation:</strong> The Company Directors sign a Board Resolution to re-designate these specific shares as &quot;Class T&quot; (Tokenized).</li>
+<li><strong>Issuance:</strong> The Company issues the corresponding ERC-3643 tokens to the Shareholder&#x27;s wallet.</li>
+<li><strong>Result:</strong> No equity is destroyed; the share simply changes form and class.</li>
+</ul>
+<p><strong>2. Mandatory Filings (UK/Common Law Example):</strong></p>
+<ul>
+<li><strong>Form SH08:</strong> Notice of name or other designation of class of shares.</li>
+<li><strong>Form SH10:</strong> Particulars of variation of rights.</li>
+<li><strong>Timing:</strong> Must be filed within ~1 month of the conversion batch.</li>
+</ul>
+<doc-anchor-target id="legal-instrument-legal-mortgage-title-transfer">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#legal-instrument-legal-mortgage-title-transfer">#</doc-anchor-trigger>
+        <span>Legal Instrument: Legal Mortgage (Title Transfer)</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Mechanism:</strong> When a borrower calls <code v-pre>deposit()</code>, the shares are fully transferred from the Borrower&#x27;s wallet to the Protocol&#x27;s Vault contract.</li>
+<li><strong>On-Chain Effect:</strong> The ERC-3643 <code v-pre>balanceOf(Protocol)</code> increases; <code v-pre>balanceOf(Borrower)</code> decreases to 0.</li>
+<li><strong>Off-Chain Effect:</strong> The Protocol (or its Custodian/Nominee) is recorded as the Registered Holder on the Issuer&#x27;s Cap Table.</li>
+<li><strong>Security Trustee Role:</strong> Although the Protocol holds &quot;Legal Title,&quot; it acts as a Nominee or Security Trustee for the Borrower. The Borrower retains the &quot;Equitable Interest&quot; (right to redemption upon repayment).</li>
+</ul>
+<doc-anchor-target id="perfection--registration">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#perfection--registration">#</doc-anchor-trigger>
+        <span>Perfection &amp; Registration</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Registration Requirement:</strong> To be legally enforceable against third parties, this security interest must be registered with the relevant local authority (e.g., filing a UCC-1 in the US or registering a Charge at Companies House in the UK) within 21 days of the deposit.</li>
+<li><strong>Automation:</strong> The Protocol frontend should auto-generate the MR01 (or equivalent) form for the Director to sign.</li>
+<li><strong>Control:</strong> The smart contract&#x27;s custody satisfies the legal definition of &quot;Control&quot; under most digital asset frameworks (e.g., UK Law Commission recommendations, UCC Article 9).</li>
+</ul>
+<doc-anchor-target id="shadow-register-sub-register-structure">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#shadow-register-sub-register-structure">#</doc-anchor-trigger>
+        <span>Shadow Register (Sub-Register) Structure</span>
+    </h3>
+</doc-anchor-target>
+<p>To streamline share transfers without replacing the entire company&#x27;s statutory register:</p>
+<ul>
+<li><strong>The Shadow Register:</strong> The Articles of Association (AoA) are updated to designate the Blockchain (specifically the ERC-3643 Smart Contract) as the definitive &quot;Shadow Register&quot; or &quot;Sub-Register&quot; for the specific class of tokenized shares.</li>
+<li><strong>Mandatory Reflection:</strong> The AoA mandates that the Company Secretary must update the statutory Master Register to reflect any changes on the Blockchain Sub-Register immediately.</li>
+<li><strong>Conflict Resolution:</strong> The AoA explicitly states that in the event of a discrepancy regarding the tokenized share class, the Blockchain Record is the operational source of truth.</li>
+</ul>
+<doc-anchor-target id="share-class-rights--payment-classification">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#share-class-rights--payment-classification">#</doc-anchor-trigger>
+        <span>Share Class Rights &amp; Payment Classification</span>
+    </h3>
+</doc-anchor-target>
+<p>To ensure the security works legally while allowing operational flexibility:</p>
+<ul>
+<li><strong>Security Right (Distributions):</strong>
+<ul>
+<li>The pledged shares retain a Liquidation Preference on cash flows. If the company declares a formal distribution, it must legally be paid to the Protocol (the holder of record). This is the Collateral.</li>
+</ul>
+</li>
+<li><strong>Operational Mechanism (Voluntary Repayments):</strong>
+<ul>
+<li>In normal operations, the Borrower services the debt via &quot;Voluntary Payments.&quot;</li>
+</ul>
+</li>
+<li><strong>Legal Status:</strong> These are voluntary partial repayments of the loan principal/interest, funded by company revenue.</li>
+<li><strong>Relationship to Dividends:</strong> These are <strong>NOT</strong> dividends. They are debt repayments.</li>
+<li><strong>Technical Status:</strong> The Router treats these payments identically to distribution events for efficiency, but the source is the Borrower, not the Issuer.</li>
+</ul>
+<doc-anchor-target id="stepped-in-governance-rights">
+    <h3>
+        <doc-anchor-trigger class="header-anchor-trigger" to="#stepped-in-governance-rights">#</doc-anchor-trigger>
+        <span>Stepped-In Governance Rights:</span>
+    </h3>
+</doc-anchor-target>
+<ul>
+<li><strong>Normal State:</strong> Voting rights and residual economic rights will be passed-through to the borrower.</li>
+<li><strong>Default State:</strong> Upon a confirmed on-chain default (<code v-pre>HealthFactor &lt; 1.0</code>), the voting rights attached to these shares automatically activate and transfer to the holder (The Protocol/Liquidator).</li>
+<li><strong>Purpose:</strong> This allows the Backstop DAO (if they buy the bad debt) to vote out existing management (if the share allocation is a majority) and appoint a turnaround team to fix the solar project.</li>
+</ul>
+
+                                
+                                <!-- Required only on API pages -->
+                                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+                            </div>
+                            <footer id="retype-content-footer" class="clear-both">
+                            
+                            </footer>
+                        </main>
+                
+                        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+                            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                                <div id="retype-footer-links" class="print:hidden">
+                                    <ul class="flex flex-wrap items-center text-sm">
+                                    </ul>
+                                </div>
+                                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link-weight text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                            </footer>
+                        </div>
+                    </div>
+                
+                    <!-- Rendered if sidebar right is enabled -->
+                    <!-- Sidebar right skeleton-->
+                    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:transform-none sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+                        <div class="pl-5">
+                            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                        </div>
+                    </div>
+                
+                    <!-- User should be able to hide sidebar right -->
+                    <doc-sidebar-right v-cloak></doc-sidebar-right>
+                </div>
+
+            </div>
+        </div>
+    
+        <doc-search-mobile></doc-search-mobile>
+        <doc-back-to-top></doc-back-to-top>
+    </div>
+
+
+    <div id="retype-overlay-target"></div>
+
+    <script data-cfasync="false">window.__DOCS__ = { "title": "Product Requirements Document: RWA Revolving Credit Protocol", level: 2, icon: "file", hasPrism: false, hasMermaid: false, hasMath: true, tocDepth: 23 }</script>
+</body>
+</html>
