@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docs.ecoyield.io/sitemap.xml.gz
+Sitemap: https://ecoyield-io.github.io/docs/sitemap.xml.gz
