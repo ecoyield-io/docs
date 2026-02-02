@@ -1,0 +1,489 @@
+{
+  "version": "3.11.0",
+  "created": "2026-02-02T15:31:11Z",
+  "files": [
+    {
+      "path": ".gitbook/assets/academic-paper-hybridising-solar-energy-and-gpu-infrastructure-(1).pdf"
+    },
+    {
+      "path": ".gitbook/assets/academic-paper-hybridising-solar-energy-and-gpu-infrastructure.pdf"
+    },
+    {
+      "path": ".gitbook/assets/academic-paper-modelling-ev-charging-infrastructure-in-nhs-trusts.pdf"
+    },
+    {
+      "path": ".gitbook/assets/attachment94d3f1c7-5bbc-45fd-940b-89e305a86d55legal_documentation.png"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield_project_vault_1_ltd_(electronic_coi)_13aug25.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield_project_vault_1_ltd_(stamped_maa)_13aug25.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield_projects_holding_ltd_(electronic_coi)_7aug25.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield_projects_holding_ltd_(stamped_maa)_7aug25-(1).pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield_projects_holding_ltd_(stamped_maa)_7aug25.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-energy-foundation-republic-of-panama.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-energy-fzco-cof-digital.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-energy-fzco-corporate-tax-registration-certificate.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-energy-fzco-license.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-energy-fzco-ula-22-apr-2025-09_25_27.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ecoyield-token-final-audit-report.pdf"
+    },
+    {
+      "path": ".gitbook/assets/ev-charger-quantum-data-sheet.pdf"
+    },
+    {
+      "path": ".gitbook/assets/file.excalidraw.svg"
+    },
+    {
+      "path": ".gitbook/assets/financial-spreadsheet-dubai-ai-compute-solar-bess-flagship.xlsx"
+    },
+    {
+      "path": ".gitbook/assets/financial-spreadsheet-leeds-ai-compute-solar.xlsx"
+    },
+    {
+      "path": ".gitbook/assets/financial-spreadsheet-nhs-ev-charging-station.xlsx"
+    },
+    {
+      "path": ".gitbook/assets/generation-report-dubai-ai-compute-solar-bess-flagship.pdf"
+    },
+    {
+      "path": ".gitbook/assets/generation-report-leeds-ai-compute-solar.pdf"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1)-(1)-(1)-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1)-(1)-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1)-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1)-(2).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(2)-(1)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(2)-(1).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(2).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(3).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(4).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(5).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(6).png"
+    },
+    {
+      "path": ".gitbook/assets/image-(7).png"
+    },
+    {
+      "path": ".gitbook/assets/image.png"
+    },
+    {
+      "path": ".gitbook/assets/legal-opinion-for-ecoyield-12_062025os.pdf"
+    },
+    {
+      "path": ".gitbook/assets/legal20entity.png"
+    },
+    {
+      "path": ".gitbook/assets/roadmap-v2.png"
+    },
+    {
+      "path": ".gitbook/assets/screenshot-2025-09-06-at-00.36.14.png"
+    },
+    {
+      "path": ".gitbook/assets/screenshot-2025-09-06-at-00.44.24.png"
+    },
+    {
+      "path": ".gitbook/assets/screenshot-2025-09-06-at-00.47.24.png"
+    },
+    {
+      "path": ".gitbook/assets/screenshot-2025-09-06-at-00.50.10.png"
+    },
+    {
+      "path": ".gitbook/assets/structural-report-leeds-ai-compute-solar.pdf"
+    },
+    {
+      "path": ".gitbook/assets/summary-report-dubai-ai-compute-solar-bess-flagship.pdf"
+    },
+    {
+      "path": ".gitbook/assets/summary-report-leeds-ai-compute-solar.pdf"
+    },
+    {
+      "path": ".gitbook/assets/summary-report-nhs-ev-charging-station.pdf"
+    },
+    {
+      "path": ".gitbook/assets/uk00004210274.pdf"
+    },
+    {
+      "path": ".gitbook/assets/uktm_exa-reg_7963584.pdf"
+    },
+    {
+      "path": ".nojekyll"
+    },
+    {
+      "path": "404.html"
+    },
+    {
+      "path": "CNAME"
+    },
+    {
+      "path": "compliance-and-legal/ecoyield-terms-and-conditions/index.html"
+    },
+    {
+      "path": "compliance-and-legal/mica-alignment/index.html"
+    },
+    {
+      "path": "compliance-and-legal/privacy-policy-data-handling/index.html"
+    },
+    {
+      "path": "faqs/ecoyield-borrower-faqs/index.html"
+    },
+    {
+      "path": "faqs/ecoyield-lender-faqs/index.html"
+    },
+    {
+      "path": "faqs/insitutional-investors-faqs/index.html"
+    },
+    {
+      "path": "how-it-works/collateral-and-guarantees/index.html"
+    },
+    {
+      "path": "how-it-works/ecoyield-kyc-aml/index.html"
+    },
+    {
+      "path": "how-it-works/how_borrowers_are_vetted/index.html"
+    },
+    {
+      "path": "how-it-works/lending-lifecycle/index.html"
+    },
+    {
+      "path": "how-it-works/step-by-step-flow/index.html"
+    },
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "introduction/how-ecoyield-works/index.html"
+    },
+    {
+      "path": "introduction/why-now-ecoyield/index.html"
+    },
+    {
+      "path": "private/changes/index.html"
+    },
+    {
+      "path": "private/master-spec/index.html"
+    },
+    {
+      "path": "private/prd/index.html"
+    },
+    {
+      "path": "private/todos/index.html"
+    },
+    {
+      "path": "projects-and-pipeline/ecoyield-future-pipeline/index.html"
+    },
+    {
+      "path": "projects-and-pipeline/nhs-london-uk-pilot-project/index.html"
+    },
+    {
+      "path": "resources-and-links/ecoyield-resources-and-links/index.html"
+    },
+    {
+      "path": "resources/css/katex.css"
+    },
+    {
+      "path": "resources/css/retype.css"
+    },
+    {
+      "path": "resources/fonts/Inter-italic-latin-var.woff2"
+    },
+    {
+      "path": "resources/fonts/Inter-roman-latin-var.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_AMS-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_AMS-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_AMS-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Bold.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Bold.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Bold.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Caligraphic-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Bold.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Bold.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Bold.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Fraktur-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Bold.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Bold.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Bold.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-BoldItalic.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-BoldItalic.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-BoldItalic.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Italic.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Italic.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Italic.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Main-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-BoldItalic.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-BoldItalic.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-BoldItalic.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-Italic.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-Italic.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Math-Italic.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Bold.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Bold.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Bold.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Italic.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Italic.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Italic.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_SansSerif-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Script-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Script-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Script-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size1-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size1-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size1-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size2-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size2-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size2-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size3-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size3-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size3-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size4-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size4-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Size4-Regular.woff2"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Typewriter-Regular.ttf"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Typewriter-Regular.woff"
+    },
+    {
+      "path": "resources/fonts/KaTeX_Typewriter-Regular.woff2"
+    },
+    {
+      "path": "resources/js/config.js"
+    },
+    {
+      "path": "resources/js/katex.js"
+    },
+    {
+      "path": "resources/js/lunr.js"
+    },
+    {
+      "path": "resources/js/retype.js"
+    },
+    {
+      "path": "resources/js/search.json"
+    },
+    {
+      "path": "resources/katex.js.LICENSE.txt"
+    },
+    {
+      "path": "resources/lunr.js.LICENSE.txt"
+    },
+    {
+      "path": "resources/mermaid.js.LICENSE.txt"
+    },
+    {
+      "path": "resources/prism.js.LICENSE.txt"
+    },
+    {
+      "path": "resources/retype.js.LICENSE.txt"
+    },
+    {
+      "path": "resources/retype.LICENSE.txt"
+    },
+    {
+      "path": "roadmap/ecoyield-dao-vision/index.html"
+    },
+    {
+      "path": "roadmap/eye-token/index.html"
+    },
+    {
+      "path": "roadmap/lending-pool-v1/index.html"
+    },
+    {
+      "path": "roadmap/loan-managers/index.html"
+    },
+    {
+      "path": "roadmap/real-world-tokenized-collateral/index.html"
+    },
+    {
+      "path": "roadmap/synthetic-stablecoin/index.html"
+    },
+    {
+      "path": "robots.txt"
+    },
+    {
+      "path": "sitemap.xml.gz"
+    },
+    {
+      "path": "terminology/ecoyield-gitbook-terminology/index.html"
+    }
+  ]
+}

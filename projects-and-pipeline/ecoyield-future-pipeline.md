@@ -2,6 +2,17 @@
 
 EcoYield’s long-term growth strategy is built on replicating our proven model; modular, renewable-powered AI compute sites; across multiple geographies. With a robust foundation in the UK and UAE, our pipeline extends into high-demand regions across Europe and the GCC, targeting over $1 billion in assets under management (AUM) by 2030.
 
+## Sector-Specific Growth
+
+### 1. GPU/AI Compute (The Primary Engine)
+*   **Modular Data Centers:** Rapid deployment of modular compute units (H100/H200 clusters) directly co-located with renewable power sources.
+*   **Decentralized Inference:** Expanding our pipeline to include edge compute nodes for low-latency AI inference applications.
+*   **Loan Manager Scalability:** Utilizing the protocol's **Single-Tenant Clone** architecture to spin up new compute-backed loans in weeks, not months.
+
+### 2. Renewable Energy Transition
+*   **Solar + BESS:** Expanding beyond solar-only into hybrid Battery Energy Storage Systems (BESS) to provide 24/7 clean power for compute loads.
+*   **SME Fleet Electrification:** Deploying modular lending pools for EV delivery fleets and charging infrastructure across Europe.
+
 ## Regional Expansion
 
 * United Kingdom Expansion beyond the UK pilots, with additional GPU + solar projects targeting enterprise AI demand and grid-connected PPAs.

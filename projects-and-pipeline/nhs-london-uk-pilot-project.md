@@ -1,8 +1,14 @@
-# NHS London, UK Pilot Project
+# Case Study: NHS London (SPV-Based Loan Wrapper)
 
 ## Overview
 
-The NHS pilot is EcoYield’s first EV charging deployment: a network of ROLEC Quantum charging pedestals installed on an NHS estate. It demonstrates our model of pairing reliable, grant-eligible infrastructure with revenue-sharing that directly benefits the NHS. The project supports the UK’s clean transport goals, provides staff and visitors with access to charging.
+The NHS pilot is EcoYield’s first EV charging deployment, serving as a flagship example of an **SPV-based Loan Wrapper** deployment. It demonstrates our model of pairing reliable, grant-eligible infrastructure with revenue-sharing that directly benefits the NHS. 
+
+### Protocol Architecture in Practice
+* **Asset Wrapper:** The project is isolated within a dedicated SPV, with its own **Loan Manager** clone managing the debt.
+* **Collateral:** 100% of the SPV shares are held as ERC-3643 tokens in the protocol escrow.
+* **Repayment:** Charging revenues are automatically converted to USDC and pushed to the Lending Pool via the Loan Manager.
+
 
 ***
 

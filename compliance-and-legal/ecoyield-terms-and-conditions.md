@@ -1,44 +1,40 @@
 # Terms & Conditions
 
-Participation in EcoYield requires an understanding of both the opportunities and the risks involved. These terms outline the basic rules that govern investor interaction with our platform.
+Participation in the EcoYield Protocol is governed by these Terms & Conditions and, for specific participants, the **Master Lending Agreement (MLA)**.
 
-## 1. Eligibility
+## 1. The Master Lending Agreement (MLA)
 
-* Participants must be at least 18 years old.
-* Investors must complete KYC/AML verification before receiving Yield Token allocations.
-* EcoYield is not available to residents of jurisdictions where participation would breach local laws (including restricted territories under sanctions).
+All Borrowers and Deal Sponsors are bound by the MLA, which defines the legal relationship between the SPV, the Borrower, and the Protocol. Key provisions include:
+*   **Springing Rights:** The MLA grants the Protocol immediate governance rights over the Borrower’s SPV in the event of a default.
+*   **Self-Help Remedies:** Participants acknowledge that the Protocol may exercise "Self-Help" remedies—including the removal of managers and the sale of collateral—without a court order in approved jurisdictions (ADGM, DIFC, Delaware, Wyoming).
+*   **IoT Oracle Attestation:** Borrowers agree that data provided by whitelisted IoT oracles constitutes an official record of asset performance for the purposes of health factor calculation.
 
-## 2. Nature of Investments
+## 2. Eligibility & Onboarding
 
-* Investments are structured via Yield Tokens, which represent allocations in project vaults backed by renewable powered GPU infrastructure.
-* The $EYE token provides governance rights, staking boosts, and access priority but is not a security.
-* All investments carry inherent risks, including market volatility, regulatory changes, and project-specific risks.
+*   **Verification:** All participants must complete KYC/AML/KYB verification.
+*   **Jurisdiction:** Participation is restricted to residents of jurisdictions that recognize the legal validity of the protocol's "Perfection by Control" mechanism.
+*   **Whitelisting:** Borrowers must be approved by the Backstop DAO or a whitelisted Deal Sponsor.
 
-## 3. Investor Responsibilities
+## 3. Nature of Participation
 
-* Investors are solely responsible for ensuring that their participation complies with local laws and regulations.
-* Participation requires use of secure wallets (e.g., hardware wallets) to safeguard tokens.
-* EcoYield is not liable for losses due to private key mismanagement, third-party hacks, or user error.
+*   **ecoUSD (Senior Lenders):** Deposits into the senior aggregator vault are protected by the Junior/Sponsor buffer. However, participants acknowledge that systemic "black swan" events could still result in capital loss.
+*   **Lending Pools (Junior Lenders):** Participants in the Junior Tranche acknowledge that they are providing "first-loss" capital and are the first to be slashed in the event of a default.
+*   **Sponsor Bonds:** Deal Sponsors acknowledge that their bond is locked for the duration of the loan and is non-refundable in the case of a protocol-defined default.
 
-## 4. Fees
+## 4. Liquidity & Epochs
 
-* A 2.5% structuring fee is charged on each new project vault.
-* A performance fee (10–20%) is deducted from project yields, split between the EcoYield treasury and $EYE buybacks.
-* No withdrawal fees apply.
+*   **Interval Queues:** Participants acknowledge that individual Lending Pools operate on an **Interval Queue System** (e.g., 90-day epochs). Withdrawals are not instant and are subject to liquidity matching.
+*   **ecoUSD Liquid Buffer:** While ecoUSD aims to provide instant liquidity, the 10-20% liquid buffer is not a guarantee of immediate withdrawal for all users during times of extreme market stress.
 
 ## 5. Risk Disclosures
 
-Participation involves financial risk. Investors should be aware:
+*   **Oracle Risk:** While IoT oracles and auditors are whitelisted, their failure or manipulation could lead to incorrect valuations.
+*   **Legal Risk:** The "Perfection by Control" mechanism is a relatively new legal framework and may be challenged in certain courts.
+*   **Asset Risk:** The performance of physical assets (Solar, GPUs) is subject to technical failure, market demand shifts, and regulatory changes in the host country.
 
-* Yields are based on real-world project performance and are not guaranteed.
-* Token prices may fluctuate significantly.
-* Regulatory frameworks for tokenized real-world assets (RWAs) are still evolving and may impact EcoYield’s operations.
-* In extreme circumstances (e.g., force majeure, grid outages, project failures), yields may be delayed or reduced.
+## 6. Governing Law & Dispute Resolution
 
-## 6. Governance & Disputes
+*   **Jurisdiction:** These terms are governed by the laws of the **Abu Dhabi Global Market (ADGM)** or **Delaware (USA)**, depending on the specific vault's legal structuring.
+*   **Arbitration:** Disputes arising under the MLA will be settled via binding arbitration in a jurisdiction that recognizes digital asset enforcement.
 
-* Governance decisions are made through the EcoYield DAO once fully active.
-* Until then, operational control sits with the EcoYield Foundation (Panama) and BVI SPVs.
-* Any disputes will be subject to the laws of the jurisdiction in which the relevant entity operates.
-
-Important Notice: By participating in EcoYield, investors confirm that they understand and accept the risks outlined above. Investments in tokenized infrastructure should be considered high-risk and only undertaken with capital that participants can afford to lose.
+**By participating in the EcoYield protocol, you acknowledge that you have read, understood, and agreed to be bound by these Terms and the Master Lending Agreement.**

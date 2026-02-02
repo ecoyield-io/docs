@@ -6,6 +6,33 @@ icon: book
 
 EcoYield bridges the worlds of renewable infrastructure and decentralised finance. To make our model accessible, here is a clear glossary of terms you’ll see throughout this Gitbook.
 
+## ecoUSD
+The protocol's universal senior lending asset. An ERC-4626 "Fund of Funds" that aggregates stablecoin deposits and deploys them into the Senior Tranches of whitelisted Lending Pools.
+
+## Tranche Vault (Lending Pool)
+The Layer 2 engine of the protocol. A modified ERC-4626 contract that splits risk into Senior and Junior tranches to optimize capital efficiency and risk management.
+
+## Loan Manager
+The Layer 3 asset wrapper. A unique, single-tenant smart contract clone that holds the tokenized collateral for a specific borrower and manages its debt locally (Push Accounting).
+
+## ERC-3643
+The global standard for tokenized SPV shares. It includes built-in identity management and transfer restrictions, enabling institutional-grade RWA compliance.
+
+## UCC Article 9 (Perfection via Control)
+The legal framework used by the protocol to secure a priority interest in digital collateral. By holding tokenized SPV shares in a protocol-controlled vault, we achieve "Perfection by Control."
+
+## Waterfall Distribution
+The programmatic sequence in which loan repayments are distributed. Priority is given to Senior Lenders (ecoUSD), followed by Junior Lenders and finally the Borrower/Sponsor.
+
+## Sponsor Bond
+The "Skin in the Game" capital (deposited in the Junior Tranche) required from a Deal Sponsor. It is the first capital to be slashed in the event of a default.
+
+## Senior/Junior Tranche
+A risk-slicing mechanism. The Senior Tranche (ecoUSD) is protected by the Junior Tranche (Public/Sponsor), which acts as the "first-loss" equity buffer.
+
+## Perfection by Control
+A legal and technical state where the protocol has absolute authority over the tokenized collateral, allowing for programmatic enforcement and "Stepped-In Governance."
+
 ## TVL (Total Value Locked)
 
 The total amount of capital (e.g., stablecoins) deposited into EcoYield’s vaults. Higher TVL = stronger protocol scale and credibility.
