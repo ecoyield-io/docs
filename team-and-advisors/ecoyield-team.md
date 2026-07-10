@@ -6,14 +6,14 @@ icon: people-group
 
 ### Jordan Myers (UK/UAE)
 
-**Founder (EcoYield)**
+**Founder & CEO (EcoYield)**
 
 Jordan is a seasoned entrepreneur and clean energy specialist with 20 years of experience leading large-scale renewable infrastructure projects. As CEO of JLM Energy and founder of Deseco, he has delivered over £10M in solar, battery storage, and smart energy systems for major clients including Amazon and Coca-Cola. Recently expanding operations into the Gulf region, Jordan brings deep domain expertise, commercial acumen, and a visionary drive to bridge Web3 innovation with real-world energy assets, enabling a new era of decentralised, yield-generating sustainability.\
 
 
 ### Tim Hembrough (UK)
 
-**Founder & CEO (EcoYield)**
+**Head of Product**
 
 Timothy is a seasoned Web3 product strategist and tokenomics architect with over a decade of experience leading high-growth initiatives at top-tier blockchain ventures including Aave, Pixelynx, and HLV. He has overseen the launch of 50+ NFT and token products across Ethereum, Polygon, Solana, and Base, designing smart contract infrastructure, staking logic, and marketplace strategies for large-scale digital assets. At EcoYield, Tim leads product innovation and MVP delivery. Translating token economics into user-friendly staking flows and DAO-integrated systems, and ensuring EcoYield’s product roadmap aligns seamlessly with community, compliance, and capital growth.
 
@@ -63,18 +63,9 @@ Marcus is a Commercial Director brought in to lead the execution of EcoYield’s
 
 ### Woody Briggs (PHIL/UAE)
 
-**Head of Product**
+**Head of Software Engineering**
 
 Edward "Woody" Briggs is a Product Leader with over a decade of experience driving digital transformation and building high-impact products for global organizations. He specializes in defining product strategy and aligning teams with business goals to deliver scalable and profitable digital solutions. His background includes leading initiatives for companies like Amway and Emaar Properties, complemented by a unique mix of entrepreneurial experience as a director of his own software agency and hands-on technical skills as a passionate programmer.
-
-
-
-### Joe Todd (UK/UAE)
-
-**Head of Marketing**
-
-Joe is a professional marketer with a strong background in Web3, having led marketing and community efforts across multiple high-growth blockchain and decentralised finance (DeFi) projects. With a foundation in client-facing roles in both Web2 and Web3, Joe brings a people-first approach to communication, investor relations, and user engagement. He has experience managing large Telegram and Discord communities, coordinating token launches, and creating content strategies that resonate with both retail users and institutional stakeholders. His past work includes handling inbound investor communications, shaping brand narratives, and overseeing the growth of active online communities into trusted spaces for information and support. Joe is passionate about emerging technologies, with particular interest in renewables, AI, and the evolving intersection between decentralised infrastructure and real-world impact. Away from the screen, he’s a devoted Arsenal FC fan and a firm believer in tech as a force for good.
-
 
 
 ### Maarten van Houtem (NL)
